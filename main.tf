@@ -15,5 +15,15 @@ resource "azurerm_cosmosdb_mongo_role_definition" "cosmosdb_mongo_role_definitio
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
